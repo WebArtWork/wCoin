@@ -1,18 +1,18 @@
 {
-  "chainId": "demo-local-1",
-  "name": "Demo Chain",
-  "description": "A chain created from the IT Kamianets Sovereign chain constructor.",
-  "prefix": "demo",
+  "chainId": "wcoin-local-1",
+  "name": "wCoin",
+  "description": "The chain of wCoin, one currency for the WAW ecosystem (coin.webart.work).",
+  "prefix": "wcoin",
   "coin": {
-    "name": "Demo Coin",
-    "symbol": "DEMO",
-    "base": "udemo",
-    "display": "demo",
+    "name": "wCoin",
+    "symbol": "WCOIN",
+    "base": "uwcoin",
+    "display": "wcoin",
     "exponent": 6
   },
   "rpc": "http://localhost:26657",
   "rest": "http://localhost:1317",
   "gasPrice": "0.025",
-  "repository": "https://github.com/IT-Kamianets/blockchain-constructor-chain",
+  "repository": "https://github.com/WebArtWork/wCoin",
   "network": "local"
 }

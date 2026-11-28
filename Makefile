@@ -1,6 +1,6 @@
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 COMMIT := $(shell git log -1 --format='%H')
-APPNAME := demo
+APPNAME := wcoin
 
 # do not override user values
 ifeq (,$(VERSION))
@@ -128,7 +128,7 @@ build:
 # pass the public endpoints: make site RPC=https://rpc.example REST=https://api.example
 RPC ?= http://localhost:26657
 REST ?= http://localhost:1317
-REPO ?= https://github.com/IT-Kamianets/blockchain-constructor-chain
+REPO ?= https://github.com/WebArtWork/wcoin
 site:
 	go tool blockchain-chain site -rpc $(RPC) -rest $(REST) -repo $(REPO)
 

@@ -2,20 +2,20 @@
 # For a genesis validator: creates the operator key (unless it exists) and the
 # genesis transaction that the coordinator collects into the launch genesis.
 #
-#   deploy/scripts/gentx.sh <moniker> <chain-id> <self-delegation, e.g. 1000000udemo>
+#   deploy/scripts/gentx.sh <moniker> <chain-id> <self-delegation, e.g. 1000000uwcoin>
 #
 # The coordinator first sends you the pre-launch genesis.json with your account
 # funded; put it into $NODE_HOME/config/genesis.json, then run this script and
 # send back the file it prints. Keep the key and node_key.json/priv_validator_key.json safe.
 #
-# Environment: BIN=demod, NODE_HOME=~/.demo, KEY=validator, KEYRING=file
+# Environment: BIN=wcoind, NODE_HOME=~/.wcoin, KEY=validator, KEYRING=file
 set -euo pipefail
 
 MONIKER=${1:?moniker}
 CHAIN_ID=${2:?chain id}
 AMOUNT=${3:?self-delegation}
-BIN=${BIN:-demod}
-NODE_HOME=${NODE_HOME:-$HOME/.demo}
+BIN=${BIN:-wcoind}
+NODE_HOME=${NODE_HOME:-$HOME/.wcoin}
 KEY=${KEY:-validator}
 KEYRING=${KEYRING:-file}
 

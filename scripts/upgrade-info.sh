@@ -6,15 +6,15 @@
 #   scripts/upgrade-info.sh v1.2.0 > upgrade-info.json
 #
 # Use it as the info field of MsgSoftwareUpgrade:
-#   demod tx upgrade software-upgrade v1.2.0 --upgrade-height <h> \
+#   wcoind tx upgrade software-upgrade v1.2.0 --upgrade-height <h> \
 #     --upgrade-info "$(cat upgrade-info.json)" --title ... --summary ... --deposit ... --from ...
 #
-# Environment: REPO=IT-Kamianets/blockchain-constructor-chain, BINARY=demod
+# Environment: REPO=WebArtWork/wcoin, BINARY=wcoind
 set -euo pipefail
 
 VERSION=${1:?release tag, such as v1.2.0}
-REPO=${REPO:-IT-Kamianets/blockchain-constructor-chain}
-BINARY=${BINARY:-demod}
+REPO=${REPO:-WebArtWork/wcoin}
+BINARY=${BINARY:-wcoind}
 BASE="https://github.com/$REPO/releases/download/$VERSION"
 
 SUMS=$(curl -fsSL "$BASE/checksums.txt")

@@ -7,8 +7,8 @@ import (
 	clienthelpers "cosmossdk.io/client/v2/helpers"
 	svrcmd "github.com/cosmos/cosmos-sdk/server/cmd"
 
-	"github.com/IT-Kamianets/blockchain-constructor-chain/demo/app"
-	"github.com/IT-Kamianets/blockchain-constructor-chain/demo/cmd/demod/cmd"
+	"github.com/WebArtWork/wcoin/app"
+	"github.com/WebArtWork/wcoin/cmd/wcoind/cmd"
 )
 
 func main() {

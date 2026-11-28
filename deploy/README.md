@@ -2,7 +2,7 @@
 
 Everything a node operator needs for this chain: scripts to join a network,
 become a validator or launch one, Cosmovisor for upgrades, a systemd unit,
-Docker and monitoring. Replace `demod` and `udemo` with your chain's binary
+Docker and monitoring. Replace `wcoind` and `uwcoin` with your chain's binary
 and denom if you renamed the chain.
 
 ## The machine
@@ -19,7 +19,7 @@ Download it from the chain's GitHub releases, or build it:
 ```
 curl -fsSL https://raw.githubusercontent.com/<you>/<chain>/master/scripts/install.sh | bash   # checks the checksum
 # or
-make build && sudo install build/demod /usr/local/bin/
+make build && sudo install build/wcoind /usr/local/bin/
 ```
 
 ## Join a running network
@@ -27,23 +27,23 @@ make build && sudo install build/demod /usr/local/bin/
 ```
 SEEDS=<id@host:26656> deploy/scripts/init-node.sh <moniker> <chain-id> <genesis-url> <genesis-sha256>
 deploy/cosmovisor/setup.sh
-sudo cp deploy/cosmovisor/cosmovisor.env /etc/default/demod
-sudo cp deploy/systemd/demod.service /etc/systemd/system/   # edit User and paths first
-sudo systemctl daemon-reload && sudo systemctl enable --now demod
-demod status | jq .sync_info.catching_up                     # wait for false
+sudo cp deploy/cosmovisor/cosmovisor.env /etc/default/wcoind
+sudo cp deploy/systemd/wcoind.service /etc/systemd/system/   # edit User and paths first
+sudo systemctl daemon-reload && sudo systemctl enable --now wcoind
+wcoind status | jq .sync_info.catching_up                     # wait for false
 ```
 
 `init-node.sh` refuses a genesis whose checksum or chain ID does not match, sets
 the seeds and peers, turns on Prometheus metrics and sets the minimum gas price
-(`MIN_GAS_PRICES`, default `0.025udemo`).
+(`MIN_GAS_PRICES`, default `0.025uwcoin`).
 
 ## Become a validator
 
 On a synced node, with an operator key that holds the self-delegation and fees:
 
 ```
-demod keys add validator --keyring-backend file
-deploy/scripts/create-validator.sh <moniker> <chain-id> 1000000udemo
+wcoind keys add validator --keyring-backend file
+deploy/scripts/create-validator.sh <moniker> <chain-id> 1000000uwcoin
 ```
 
 ## Launch a new network (genesis validators)
@@ -52,7 +52,7 @@ deploy/scripts/create-validator.sh <moniker> <chain-id> 1000000udemo
    accounts funded (from the `testnet` or `mainnet` network of `chain.yaml`).
 2. Each validator runs `deploy/scripts/gentx.sh <moniker> <chain-id> <amount>` and
    sends back the gentx file.
-3. The coordinator runs `demod genesis collect-gentxs` and `demod genesis validate`,
+3. The coordinator runs `wcoind genesis collect-gentxs` and `wcoind genesis validate`,
    then publishes the final genesis and its sha256.
 4. Everyone runs `init-node.sh` with that genesis and starts at the agreed time.
 
@@ -89,6 +89,6 @@ it at Prometheus.
 
 ## Monitoring
 
-Watch block height, missed blocks (`demod query slashing signing-info $(demod comet show-validator)`),
+Watch block height, missed blocks (`wcoind query slashing signing-info $(wcoind comet show-validator)`),
 peers, disk and memory. CometBFT metrics are on `:26660`
 (`deploy/monitoring/prometheus.yml`).

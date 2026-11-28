@@ -5,17 +5,17 @@ package chainspec
 // Identity of the chain. Change chain.yaml, not this file.
 const (
 	// ChainName is the human readable name of the chain.
-	ChainName = "Demo Chain"
+	ChainName = "wCoin"
 	// AccountAddressPrefix is the bech32 prefix of account addresses.
-	AccountAddressPrefix = "demo"
+	AccountAddressPrefix = "wcoin"
 	// CoinName is the name of the native coin.
-	CoinName = "Demo Coin"
+	CoinName = "wCoin"
 	// CoinSymbol is the ticker of the native coin.
-	CoinSymbol = "DEMO"
+	CoinSymbol = "WCOIN"
 	// BaseDenom is the smallest unit of the native coin, the one stored on chain.
-	BaseDenom = "udemo"
+	BaseDenom = "uwcoin"
 	// DisplayDenom is the unit of the native coin that people read.
-	DisplayDenom = "demo"
+	DisplayDenom = "wcoin"
 	// CoinExponent is the number of decimals: 1 DisplayDenom = 10^CoinExponent BaseDenom.
 	CoinExponent = 6
 )

@@ -4,12 +4,12 @@ This repository is a Cosmos SDK chain created from the Sovereign chain
 constructor of the IT Kamianets Chain Framework (https://chain.itkamianets.com).
 Read README.md first.
 
-## Decide first
+## This chain
 
-If the chain is still the `demo` template (binary `demod`, prefix `demo`), the
-owner must decide its name, Go module path, address prefix and native coin. Then
-run `scripts/rename.sh` once. Never guess these values: they are permanent after
-a public launch.
+This is the wCoin chain (binary `wcoind`, prefix `wcoin`, coin `WCOIN`/`uwcoin`),
+already renamed from the Sovereign chain constructor. The product requirements and
+the decisions that are still open are in PRODUCT.md: never decide them yourself
+(initial supply, validators, custody, items, fees, legal questions).
 
 ## Rules
 

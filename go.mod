@@ -1,4 +1,4 @@
-module github.com/IT-Kamianets/blockchain-constructor-chain/demo
+module github.com/WebArtWork/wcoin
 
 go 1.27.0
 

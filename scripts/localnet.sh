@@ -15,7 +15,7 @@ N=${2:-3}
 DIR=build/localnet
 CHAIN_ID=localnet-1
 DENOM=u$(grep -m1 -E '^\s+display:' chain.yaml | awk '{print $2}')
-BIN=build/demod
+BIN=build/wcoind
 
 stop() { pkill -f "$PWD/$DIR/node" 2>/dev/null || true; }
 

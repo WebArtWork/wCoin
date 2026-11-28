@@ -4,20 +4,20 @@
 #   deploy/scripts/init-node.sh <moniker> <chain-id> <genesis-url-or-file> [genesis-sha256]
 #
 # Environment (optional):
-#   BIN=demod            the chain binary
-#   NODE_HOME=~/.demo    the node home
+#   BIN=wcoind            the chain binary
+#   NODE_HOME=~/.wcoin    the node home
 #   SEEDS=id@host:26656,...            seed nodes
 #   PEERS=id@host:26656,...            persistent peers
-#   MIN_GAS_PRICES=0.025udemo          fees the node accepts
+#   MIN_GAS_PRICES=0.025uwcoin          fees the node accepts
 set -euo pipefail
 
 MONIKER=${1:?moniker}
 CHAIN_ID=${2:?chain id}
 GENESIS=${3:?genesis url or file}
 GENESIS_SHA256=${4:-}
-BIN=${BIN:-demod}
-NODE_HOME=${NODE_HOME:-$HOME/.demo}
-MIN_GAS_PRICES=${MIN_GAS_PRICES:-0.025udemo}
+BIN=${BIN:-wcoind}
+NODE_HOME=${NODE_HOME:-$HOME/.wcoin}
+MIN_GAS_PRICES=${MIN_GAS_PRICES:-0.025uwcoin}
 
 if [ -e "$NODE_HOME/config/genesis.json" ]; then
   echo "$NODE_HOME already holds a node; move it away first" >&2

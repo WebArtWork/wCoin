@@ -3,14 +3,14 @@
 # software upgrade and, with auto-download, fetches it from the URL and
 # checksum in the upgrade proposal (see scripts/upgrade-info.sh).
 #
-#   deploy/cosmovisor/setup.sh [/path/to/demod]
+#   deploy/cosmovisor/setup.sh [/path/to/wcoind]
 #
 # Installs Cosmovisor with `go install` if it is missing, then writes
-# $NODE_HOME/cosmovisor/genesis/bin/demod and deploy/cosmovisor/cosmovisor.env.
+# $NODE_HOME/cosmovisor/genesis/bin/wcoind and deploy/cosmovisor/cosmovisor.env.
 set -euo pipefail
 
-BIN_PATH=${1:-$(command -v demod)}
-NODE_HOME=${NODE_HOME:-$HOME/.demo}
+BIN_PATH=${1:-$(command -v wcoind)}
+NODE_HOME=${NODE_HOME:-$HOME/.wcoin}
 NAME=$(basename "$BIN_PATH")
 
 if ! command -v cosmovisor >/dev/null; then

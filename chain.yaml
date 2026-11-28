@@ -7,16 +7,16 @@
 version: 1
 
 chain:
-  id: demo-local-1        # <name>-<revision>; change the revision when the chain restarts from a new genesis
-  name: Demo Chain
-  prefix: demo            # every address starts with demo1...
-  description: A chain created from the IT Kamianets Sovereign chain constructor.
+  id: wcoin-local-1        # <name>-<revision>; change the revision when the chain restarts from a new genesis
+  name: wCoin
+  prefix: wcoin            # every address starts with wcoin1...
+  description: The chain of wCoin, one currency for the WAW ecosystem (coin.webart.work).
 
 coin:
-  name: Demo Coin
-  symbol: DEMO
-  display: demo
-  exponent: 6             # 1 demo = 10^6 udemo
+  name: wCoin
+  symbol: WCOIN
+  display: wcoin
+  exponent: 6             # 1 wcoin = 10^6 uwcoin
 
 # The local development network. Balances are in display units.
 accounts:

@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 # Turns a synced full node into a validator of a running network.
 #
-#   deploy/scripts/create-validator.sh <moniker> <chain-id> <self-delegation, e.g. 1000000udemo>
+#   deploy/scripts/create-validator.sh <moniker> <chain-id> <self-delegation, e.g. 1000000uwcoin>
 #
 # The operator key must hold the self-delegation and the fees. Wait until the
-# node has caught up (catching_up: false in `demod status`) before running it.
+# node has caught up (catching_up: false in `wcoind status`) before running it.
 #
-# Environment: BIN=demod, NODE_HOME=~/.demo, KEY=validator, KEYRING=file,
-#   NODE=tcp://localhost:26657, FEES=50000udemo
+# Environment: BIN=wcoind, NODE_HOME=~/.wcoin, KEY=validator, KEYRING=file,
+#   NODE=tcp://localhost:26657, FEES=50000uwcoin
 set -euo pipefail
 
 MONIKER=${1:?moniker}
 CHAIN_ID=${2:?chain id}
 AMOUNT=${3:?self-delegation}
-BIN=${BIN:-demod}
-NODE_HOME=${NODE_HOME:-$HOME/.demo}
+BIN=${BIN:-wcoind}
+NODE_HOME=${NODE_HOME:-$HOME/.wcoin}
 KEY=${KEY:-validator}
 KEYRING=${KEYRING:-file}
 NODE=${NODE:-tcp://localhost:26657}
-FEES=${FEES:-50000udemo}
+FEES=${FEES:-50000uwcoin}
 
 if [ "$("$BIN" status --node "$NODE" | jq -r '.sync_info.catching_up')" != "false" ]; then
   echo "the node is still catching up; try again when it is synced" >&2

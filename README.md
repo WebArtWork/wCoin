@@ -1,50 +1,40 @@
-# Sovereign chain constructor
+# wCoin chain
 
-The starter repository for an independent blockchain with its own native coin,
-built with the [IT Kamianets Chain Framework](https://chain.itkamianets.com) on
-Cosmos SDK v0.55. One repository holds everything a chain needs:
+The blockchain of [wCoin](https://coin.webart.work), one currency for the WAW
+ecosystem: earn it in games, spend it across WAW products, trade eligible items
+with other players. An independent Cosmos SDK v0.55 chain with its own validators
+and native coin, generated from the
+[Sovereign chain constructor](https://github.com/IT-Kamianets/blockchain-constructor-chain)
+of the [IT Kamianets Chain Framework](https://chain.itkamianets.com).
+
+| | |
+|---|---|
+| Binary | `wcoind` |
+| Native coin | wCoin (`WCOIN`), 1 wcoin = 1,000,000 `uwcoin` |
+| Addresses | `wcoin1...` |
+| Local chain ID | `wcoin-local-1` |
+| Modules | Cosmos SDK standard modules, blockchain-token, blockchain-identity, blockchain-rewards |
+
+What the product needs from the chain, what is covered and what the owner still
+decides: [PRODUCT.md](PRODUCT.md). Validators: [deploy/README.md](deploy/README.md).
+
+## Layout
 
 | Path | What it is |
 |---|---|
 | `chain.yaml` | What the chain is: chain ID, address prefix, native coin, accounts, module parameters. Everything else is generated from it. |
-| `app/` | The Cosmos SDK application, scaffolded by Ignite CLI v30, with the framework modules wired in: [token](https://github.com/IT-Kamianets/blockchain-token), [identity](https://github.com/IT-Kamianets/blockchain-identity) and [rewards](https://github.com/IT-Kamianets/blockchain-rewards). Upgrades in `app/upgrades.go`. |
-| `cmd/demod/` | The chain binary: node, CLI and keys. |
-| `deploy/` | The validator kit: join a network, become a validator, launch one, Cosmovisor, systemd, Docker, monitoring. |
-| `docs/` | The chain's website for GitHub Pages: explorer, endpoints, Add to Keplr, node guide. |
-| `scripts/` | `rename.sh`, `smoke-test.sh`, `localnet.sh`, `install.sh`, `upgrade-info.sh`. |
-| `.github/workflows/` | CI with a smoke test on a real chain; binaries for every platform on each version tag. |
-
-The template is the neutral `demo` chain: binary `demod`, coin `DEMO` (`udemo`),
-addresses `demo1...`.
-
-## Start your chain
-
-You need Go 1.27, [Ignite CLI v30](https://docs.ignite.com), make and jq (on
-Windows, use WSL 2 with Ubuntu 24.04).
-
-```
-git clone https://github.com/IT-Kamianets/blockchain-constructor-chain wcoin
-cd wcoin
-git remote set-url origin https://github.com/acme/wcoin.git
-scripts/rename.sh github.com/acme/wcoin wcoin wcoin wcoin WCOIN "W Coin" "W Chain"
-git add -A && git commit -m "Rename the template to wcoin"
-make serve
-```
-
-`rename.sh <module-path> <name> <prefix> <coin-display> <coin-symbol> "<coin name>" "<chain name>"`
-changes the Go module path, the binary (`wcoind`), the home folder (`~/.wcoin`),
-`chain.yaml` and every reference in the scripts, the kit and the website, then
-regenerates the files that come from `chain.yaml` and builds. The last element of
-the module path must be the name.
-
-Decide the prefix and the coin before a public launch: they cannot change after it.
+| `app/` | The Cosmos SDK application with the framework modules wired in. Upgrades in `app/upgrades.go`. |
+| `cmd/wcoind/` | The chain binary: node, CLI and keys. |
+| `deploy/` | The validator kit. |
+| `docs/` | The chain's website for GitHub Pages. |
+| `scripts/` | `smoke-test.sh`, `localnet.sh`, `install.sh`, `upgrade-info.sh`. |
 
 ## Every day
 
 ```
 make spec          # validate chain.yaml, write config.yml and app/chainspec
 make serve         # one local validator with Ignite; rebuilds on changes
-make build         # build/demod
+make build         # build/wcoind
 make test          # go vet, govulncheck and the unit tests
 make smoke-test    # start the chain and check every framework module with real transactions
 make site          # docs/chain.json from chain.yaml
@@ -60,7 +50,7 @@ is part of this repository's Go tools). CI fails when they are out of date.
 The framework modules are in `app/app_config.go`:
 
 - **token**: accounts create tokens (`factory/<creator>/<name>`), mint, burn,
-  cap the supply, hand over or renounce control. `demod tx token --help`
+  cap the supply, hand over or renounce control. `wcoind tx token --help`
 - **identity**: roles that governance defines and role admins grant, such as an
   issuer role that limits who may create tokens (token's `creator_role` parameter).
 - **rewards**: reward programs paid out on a schedule by weight.

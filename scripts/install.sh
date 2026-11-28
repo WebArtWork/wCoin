@@ -7,13 +7,13 @@
 #   scripts/install.sh --update     install the latest release if it is newer
 #
 # Environment:
-#   REPO=IT-Kamianets/blockchain-constructor-chain   owner/name on GitHub
-#   BINARY=demod                                     the binary
+#   REPO=WebArtWork/wcoin   owner/name on GitHub
+#   BINARY=wcoind                                     the binary
 #   PREFIX=~/.local/bin (or /usr/local/bin as root)  where to install
 set -euo pipefail
 
-REPO=${REPO:-IT-Kamianets/blockchain-constructor-chain}
-BINARY=${BINARY:-demod}
+REPO=${REPO:-WebArtWork/wcoin}
+BINARY=${BINARY:-wcoind}
 if [ -z "${PREFIX:-}" ]; then
   if [ "$(id -u)" = "0" ]; then PREFIX=/usr/local/bin; else PREFIX=$HOME/.local/bin; fi
 fi

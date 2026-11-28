@@ -8,7 +8,7 @@ services:
       dockerfile: deploy/docker/Dockerfile
     restart: unless-stopped
     volumes:
-      - ./data/node:/home/demo/.demo
+      - ./data/node:/home/demo/.wcoin
     ports:
       - "26656:26656"            # p2p: open to other nodes
       - "127.0.0.1:26657:26657"  # rpc: local only, put a proxy in front to publish it
